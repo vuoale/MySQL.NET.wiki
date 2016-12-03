@@ -1,6 +1,6 @@
 ## MySQL.NET
 
-Tarkoituksena oli tehdä pohja MySQL-tietokannan käsittelylle, jossa tietoturvallisuudesta on huolehdittu. Pohja on tietokannan rakenteesta riippumaton ja sitä voidaan käyttää kaikissa .NET-ympäristöissä (ASP, WPF jne). 
+Tarkoituksena oli tehdä pohja MySQL-tietokannan käsittelylle, jossa tietoturvallisuudesta on huolehdittu. Pohja on tietokannan rakenteesta riippumaton ja sitä voidaan käyttää kaikissa .NET-ympäristöissä (ASP, WPF jne), joissa voidaan käyttää CSharppia.
 
 Pohjan käyttö mahdollistaa sen, että voidaan alkaa heti tekemään sovelluksen toiminnallisuutta eli kyseiselle sovellukselle ominaisia kyselyjä kantaan. Esimerkiksi ei tarvitse alkaa joka kerta miettimään alusta, kuinka SqlCommandilla muodostetaan kysely ja liitetään siihen parametrit SQL-injektion estämiseksi, vaan tämä hoituu yhdellä metodi kutsulla.
 
