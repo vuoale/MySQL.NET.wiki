@@ -17,3 +17,22 @@ Pohjan käyttöönotto:
 **Kannasta taulun tietyn sisällön hakeminen DataTableen:**
 
 `DataTable dt = db.Query("SELECT etunimi, sukunimi FROM henkilot")`
+
+**NonQueryt (UPDATE, INSERT, DELETE):**
+
+`int affectedRows = db.nQuery("INSERT INTO henkilot...")`
+
+**Parametrien kiinnitys kyselyyn**
+
+Tapa 1.) Annetaan parametrit suoraan Query-metodille
+
+esim.
+`db.nQuery("UPDATE henkilot SET sukunimi=@snimi WHERE tunnus=@tunnus", new string[] { "@tunnus", tunnus, "@snimi", snimi });`
+
+Metodille siis annetaan jokin kysely, ja pilkun jälkeen taulukko kyselyyn kiinnitettävistä parametreista. Parametri taulukon syntaksi on: { parametri1, arvo1, parametri2, arvo2, ... }
+
+Tapa 2.) Kiinnitetään yksittäinen parametri Bind-metodilla
+
+esim.
+`db.Bind("tunnus", tunnus);
+int i = db.nQuery("DELETE FROM henkilot WHERE tunnus=@tunnus");`
