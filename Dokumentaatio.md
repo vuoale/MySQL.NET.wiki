@@ -24,15 +24,28 @@ Pohjan käyttöönotto:
 
 **Parametrien kiinnitys kyselyyn**
 
-Tapa 1.) Annetaan parametrit suoraan Query-metodille
+**Tapa 1.) Annetaan parametrit suoraan Query-metodille**
 
 esim.
 `db.nQuery("UPDATE henkilot SET sukunimi=@snimi WHERE tunnus=@tunnus", new string[] { "@tunnus", tunnus, "@snimi", snimi });`
 
-Metodille siis annetaan jokin kysely, ja pilkun jälkeen taulukko kyselyyn kiinnitettävistä parametreista. Parametri taulukon syntaksi on: { parametri1, arvo1, parametri2, arvo2, ... }
+Metodille siis annetaan jokin kysely, ja pilkun jälkeen taulukko kyselyyn kiinnitettävistä parametreista. Taulukon syntaksi on: { parametri1, arvo1, parametri2, arvo2, ... }
 
-Tapa 2.) Kiinnitetään yksittäinen parametri Bind-metodilla
+**Tapa 2.) Kiinnitetään yksittäinen parametri Bind-metodilla**
 
 esim.
-`db.Bind("tunnus", tunnus);
-int i = db.nQuery("DELETE FROM henkilot WHERE tunnus=@tunnus");`
+
+`db.Bind("tunnus", tunnus);`
+
+Jonka jälkeen voidaan tehdä kysely:
+
+`int i = db.nQuery("DELETE FROM henkilot WHERE tunnus=@tunnus");`
+
+**Tapa 3.) Kiinnitetään useita parametreja kerralla Bind-metodilla**
+
+esim.
+`db.Bind(new string[] { "@tunnus", tunnus, "@snimi", snimi, "@enimi", enimi, "@osoite", osoite, "@puhnro", puhnro });`
+
+Jonka jälkeen voidaan tehdä kysely:
+
+`db.nQuery("INSERT INTO henkilot (tunnus, sukunimi, etunimi, osoite, puhnro) VALUES (@tunnus, @snimi, @enimi, @osoite, @puhnro)");`
