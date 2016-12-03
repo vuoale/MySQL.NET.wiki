@@ -16,4 +16,4 @@ Pohjan käyttöönotto:
 
 **Kannasta taulun tietyn sisällön hakeminen DataTableen:**
 
-`DataTable dt = db.Query("SELECT etunimi, sukunimi FROM henkilo")`
+`DataTable dt = db.Query("SELECT etunimi, sukunimi FROM henkilot")`
