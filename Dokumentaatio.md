@@ -53,7 +53,7 @@ Jonka jälkeen voidaan tehdä kysely:
 
 ### Miksi parametrisoida kyselyt?
 
-Mikä hyöty kyselyjen parametrisoinnista ja näiden bindaus metodien käytöstä sitten on? Owasp:n mukaan SQL-injektio on kaikkein kriittisin riski web-sovellukselle. Hyökkäyksen tarkoituksena on syöttää web-sovelluksen käyttämälle tietokantasovellukselle haitallista koodia. Haitallisen koodin tarkoitus on muokata ohjelmoijan tekemää tietokantakyselyä halutulla tavalla. Tämä sarjakuva kertoo hyvin SQL-injektion idean:
+Mikä hyöty kyselyjen parametrisoinnista ja näiden bindaus metodien käytöstä sitten on? OWASP:n mukaan SQL-injektio on kaikkein kriittisin riski web-sovellukselle. Hyökkäyksen tarkoituksena on syöttää web-sovelluksen käyttämälle tietokantasovellukselle haitallista koodia. Haitallisen koodin tarkoitus on muokata ohjelmoijan tekemää tietokantakyselyä halutulla tavalla. Tämä sarjakuva kertoo hyvin SQL-injektion idean:
 
 ![sql-injektio](http://images-cdn.9gag.com/photo/a2mO5dd_700b.jpg)
 
@@ -61,12 +61,16 @@ Mikä hyöty kyselyjen parametrisoinnista ja näiden bindaus metodien käytöst�
 
 Parametrisoitujen kyselyjen käyttäminen on paras tapa estää SQL-injektio. Kyselyn turvallisuus perustuu siihen, ettei käyttäjän syötettä käytetä kyselyä valmistellessa. Käyttäjän syöte lisätään kyselyyn vasta siinä vaiheessa, kun tietokantasovellus tietää miltä kysely tulee näyttämään.
 
-Vaikka SQL-injektion estäminen on varsin yksinkertainen toimenpide, se jää silti usein tekemättä. Syynä voi olla ohjelmoijan laiskuus tai asian unohtaminen. Näitä seikkoja varten toteutimme bindaus metodit. Niillä pyritään saamaan kyselyjen parametrisointi mahdollisimman helpoksi ja nopeaksi toimenpiteeksi. Tavallisesti jokaisen parametrin kiinnittäminen komentoon pitäisi tehdä yksitellen (`cmd.Parameters.AddWithValue(parametri, arvo)` ...), mutta bindaus metodit mahdollistavat useiden parametrien kiinnittämisen kerralla suoraan kyselyn yhteydessä.
+Vaikka SQL-injektion estäminen on varsin yksinkertainen toimenpide, se jää silti usein tekemättä. Syynä voi olla ohjelmoijan laiskuus tai asian unohtaminen. Näitä seikkoja varten toteutimme bindaus metodit. Niillä pyritään saamaan kyselyjen parametrisointi mahdollisimman helpoksi ja nopeaksi toimenpiteeksi. Tavallisesti jokaisen parametrin kiinnittäminen komentoon pitäisi tehdä yksitellen (`cmd.Parameters.AddWithValue(parametri, arvo)` ...), mutta bindaus metodit mahdollistavat useiden parametrien kiinnittämisen kerralla suoraan kyselyn yhteydessä. Bindaus voidaan tehdä kolmella eri tavalla, jotka esiteltiin aiemmin.
 
 ### Käyttäjän syötteiden validointi
 
 Kaikkiin käyttäjän antamiin syötteisiin tulee suhtautua sillä varauksella, että se voi sisältää haitallista materiaalia. Käyttäjän syötteiden validoinnin ideana on tarkistaa, että käyttäjän antama syöte vastaa sovelluksen odottamaa syötettä.
 
-Syötteiden oikeellisuutta tutkiessa kannattaa hyödyntää ns. whitelist-menetelmää. Tämän menetelmän perusajatuksena on se, että kaikki syötteessä olevat merkit ovat kiellettyjä, poislukien erikseen sallitut merkit. Syötteen rajaus riippuu täysin kontekstista, mutta rajaus on syytä tehdä aina niin tarkasti kuin mahdollista. Pohjaan on tehty esimerkkinä joitakin yleisiä syötteiden rajauksia käyttäen säännöllisiä lausekkeita (regex).
+Syötteiden oikeellisuutta tutkiessa kannattaa hyödyntää ns. whitelist-menetelmää. Tämän menetelmän perusajatuksena on se, että kaikki syötteessä olevat merkit ovat kiellettyjä, poislukien erikseen sallitut merkit. Syötteen rajaus riippuu täysin kontekstista, mutta rajaus on syytä tehdä aina niin tarkasti kuin mahdollista. Pohjaan on tehty esimerkkinä yleisiä syötteiden rajauksia käyttäen säännöllisiä lausekkeita (regex):
+
+![regex](https://raw.githubusercontent.com/vuoale/MySQL.NET/master/regex.png)
+
+Esim. UI-kerroksesta kutsutaan BL-kerroksen metodia _AddPerson_, jolle annetaan parametreinä käyttäjän syöttämät tiedot. Ennen kuin BL-kerros kutsuu DB-kerrosta kyselyn tekemiseen, tarkistetaan jokainen annettu syöte _Regex.IsMatch_ metodilla. Se vertaa annettuja syötteitä ohjelmoijan määrittelemiin säännöllisiin lausekkeisiin, ja lopettaa suorittamisen heti, jos syöte ei vastaa sitä mitä odotetaan.
 
 Syötteitä validoidessa on muistettava se tärkeä seikka, ettei selainpuolella tehty validointi ole koskaan riittävä tietoturvan kannalta. Selainpuolen validoinnin saa helposti pois päältä, ja jos palvelinpuolen validointi on heikko tai puuttuu, on sovellus täysin avoin hyökkäyksille.
