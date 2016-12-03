@@ -1,5 +1,6 @@
 ## MySQL.NET
 
+### Johdanto
 Tarkoituksena oli tehdä pohja MySQL-tietokannan käsittelylle, jossa tietoturvallisuudesta on huolehdittu. Pohja on tietokannan rakenteesta riippumaton ja sitä voidaan käyttää kaikissa .NET-ympäristöissä (ASP, WPF jne), joissa voidaan käyttää CSharppia.
 
 Pohjan käyttö mahdollistaa sen, että voidaan alkaa heti tekemään sovelluksen toiminnallisuutta eli kyseiselle sovellukselle ominaisia kyselyjä kantaan. Esimerkiksi ei tarvitse alkaa joka kerta miettimään alusta, kuinka SqlCommandilla muodostetaan kysely ja liitetään siihen parametrit SQL-injektion estämiseksi, vaan tämä hoituu yhdellä metodi kutsulla.
@@ -36,7 +37,6 @@ Metodille siis annetaan jokin kysely, ja pilkun jälkeen taulukko kyselyyn kiinn
 esim.
 
 `db.Bind("tunnus", tunnus);`
-
 Jonka jälkeen voidaan tehdä kysely:
 
 `int i = db.nQuery("DELETE FROM henkilot WHERE tunnus=@tunnus");`
@@ -50,8 +50,14 @@ Jonka jälkeen voidaan tehdä kysely:
 
 `db.nQuery("INSERT INTO henkilot (tunnus, sukunimi, etunimi, osoite, puhnro) VALUES (@tunnus, @snimi, @enimi, @osoite, @puhnro)");`
 
-Mikä hyöty kyselyjen parametrisoinnista ja näiden bindaus metodien käytöstä sitten on? Owasp:n mukaan SQL-injektio on kaikkein kriittisin riski web-sovellukselle. Hyökkäyksen tarkoituksena on syöttää web-sovelluksen käyttämälle tietokantasovellukselle haitallista koodia. Haitallisen koodin tarkoitus on muokata ohjelmoijan tekemää tietokantakyselyä halutulla tavalla.
+### Miksi parametrisoida kyselyt?
+
+Mikä hyöty kyselyjen parametrisoinnista ja näiden bindaus metodien käytöstä sitten on? Owasp:n mukaan SQL-injektio on kaikkein kriittisin riski web-sovellukselle. Hyökkäyksen tarkoituksena on syöttää web-sovelluksen käyttämälle tietokantasovellukselle haitallista koodia. Haitallisen koodin tarkoitus on muokata ohjelmoijan tekemää tietokantakyselyä halutulla tavalla. Tämä sarjakuva kertoo hyvin SQL-injektion idean:
+
+![sql-injektio](http://images-cdn.9gag.com/photo/a2mO5dd_700b.jpg)
+
+### Kuinka SQL-injektio estetään?
 
 Parametrisoitujen kyselyjen käyttäminen on paras tapa estää SQL-injektio. Kyselyn turvallisuus perustuu siihen, ettei käyttäjän syötettä käytetä kyselyä valmistellessa. Käyttäjän syöte lisätään kyselyyn vasta siinä vaiheessa, kun tietokantasovellus tietää miltä kysely tulee näyttämään.
 
-Vaikka SQL-injektion estäminen on varsin yksinkertainen toimenpide, se jää silti usein tekemättä. Syynä voi olla ohjelmoijan laiskuus tai asian unohtaminen. Näitä seikkoja varten nämä bindaus metodit on tehty, niillä pyritään saamaan kyselyjen parametrisointi mahdollisimman helpoksi ja nopeaksi toimenpiteeksi. Tavallisesti jokaisen parametrin kiinnittäminen komentoon pitäisi tehdä yksitellen (`cmd.Parameters.AddWithValue(`
+Vaikka SQL-injektion estäminen on varsin yksinkertainen toimenpide, se jää silti usein tekemättä. Syynä voi olla ohjelmoijan laiskuus tai asian unohtaminen. Näitä seikkoja varten toteutimme bindaus metodit. Niillä pyritään saamaan kyselyjen parametrisointi mahdollisimman helpoksi ja nopeaksi toimenpiteeksi. Tavallisesti jokaisen parametrin kiinnittäminen komentoon pitäisi tehdä yksitellen (`cmd.Parameters.AddWithValue(parametri, arvo)` ...), mutta bindaus metodit mahdollistavat useiden parametrien kiinnittämisen kerralla suoraan kyselyn yhteydessä.
