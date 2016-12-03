@@ -4,7 +4,7 @@ Tarkoituksena oli tehdä pohja MySQL-tietokannan käsittelylle, jossa tietoturva
 
 Pohjan käyttö mahdollistaa sen, että voidaan alkaa heti tekemään sovelluksen toiminnallisuutta eli kyseiselle sovellukselle ominaisia kyselyjä kantaan. Esimerkiksi ei tarvitse alkaa joka kerta miettimään alusta, kuinka SqlCommandilla muodostetaan kysely ja liitetään siihen parametrit SQL-injektion estämiseksi, vaan tämä hoituu yhdellä metodi kutsulla.
 
-Pohjan käyttöönotto:
+### Pohjan käyttöönotto:
 
 1. Laitetaan config-tiedostoon (Web.config, App.config) connection string nimeltä "ConnectionString", jossa kerrotaan oman kannan tiedot.
 2. Liitetään Database.cs -luokka omaan projektiin ja luodaan db-olio.
@@ -22,7 +22,7 @@ Pohjan käyttöönotto:
 
 `int affectedRows = db.nQuery("INSERT INTO henkilot...")`
 
-**Parametrien kiinnitys kyselyyn**
+### Parametrien kiinnitys kyselyyn SQL-injektion estämiseksi
 
 **Tapa 1.) Annetaan parametrit suoraan Query-metodille**
 
@@ -49,3 +49,9 @@ esim.
 Jonka jälkeen voidaan tehdä kysely:
 
 `db.nQuery("INSERT INTO henkilot (tunnus, sukunimi, etunimi, osoite, puhnro) VALUES (@tunnus, @snimi, @enimi, @osoite, @puhnro)");`
+
+Mikä hyöty kyselyjen parametrisoinnista ja näiden bindaus metodien käytöstä sitten on? Owasp:n mukaan SQL-injektio on kaikkein kriittisin riski web-sovellukselle. Hyökkäyksen tarkoituksena on syöttää web-sovelluksen käyttämälle tietokantasovellukselle haitallista koodia. Haitallisen koodin tarkoitus on muokata ohjelmoijan tekemää tietokantakyselyä halutulla tavalla.
+
+Parametrisoitujen kyselyjen käyttäminen on paras tapa estää SQL-injektio. Kyselyn turvallisuus perustuu siihen, ettei käyttäjän syötettä käytetä kyselyä valmistellessa. Käyttäjän syöte lisätään kyselyyn vasta siinä vaiheessa, kun tietokantasovellus tietää miltä kysely tulee näyttämään.
+
+Vaikka SQL-injektion estäminen on varsin yksinkertainen toimenpide, se jää silti usein tekemättä. Syynä voi olla ohjelmoijan laiskuus tai asian unohtaminen. Näitä seikkoja varten nämä bindaus metodit on tehty, niillä pyritään saamaan kyselyjen parametrisointi mahdollisimman helpoksi ja nopeaksi toimenpiteeksi. Tavallisesti jokaisen parametrin kiinnittäminen komentoon pitäisi tehdä yksitellen (`cmd.Parameters.AddWithValue(`
