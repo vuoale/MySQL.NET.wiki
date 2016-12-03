@@ -6,7 +6,7 @@ Pohjan käyttö mahdollistaa sen, että voidaan alkaa heti tekemään sovellukse
 
 Pohjan käyttöönotto:
 
-1. Laitetaan config-tiedostoon (App.Config, Web.config) connection string nimeltä "ConnectionString", jossa kerrotaan oman kannan tiedot.
+1. Laitetaan config-tiedostoon (Web.config, App.config) connection string nimeltä "ConnectionString", jossa kerrotaan oman kannan tiedot.
 2. Liitetään Database.cs -luokka omaan projektiin ja luodaan db-olio.
 3. Voidaan alkaa kirjoittamaan sovelluksessa tarvittavia kyselyjä kantaan seuraavilla tavoilla:
 
