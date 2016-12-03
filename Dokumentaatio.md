@@ -28,6 +28,7 @@ Pohjan käyttö mahdollistaa sen, että voidaan alkaa heti tekemään sovellukse
 **Tapa 1.) Annetaan parametrit suoraan Query-metodille**
 
 esim.
+
 `db.nQuery("UPDATE henkilot SET sukunimi=@snimi WHERE tunnus=@tunnus", new string[] { "@tunnus", tunnus, "@snimi", snimi });`
 
 Metodille siis annetaan jokin kysely, ja pilkun jälkeen taulukko kyselyyn kiinnitettävistä parametreista. Taulukon syntaksi on: { parametri1, arvo1, parametri2, arvo2, ... }
@@ -35,8 +36,8 @@ Metodille siis annetaan jokin kysely, ja pilkun jälkeen taulukko kyselyyn kiinn
 **Tapa 2.) Kiinnitetään yksittäinen parametri Bind-metodilla**
 
 esim.
+`db.Bind("tunnus", tunnus);` 
 
-`db.Bind("tunnus", tunnus);`
 Jonka jälkeen voidaan tehdä kysely:
 
 `int i = db.nQuery("DELETE FROM henkilot WHERE tunnus=@tunnus");`
