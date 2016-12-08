@@ -9,7 +9,7 @@ Pohjan käyttö mahdollistaa sen, että voidaan alkaa heti tekemään sovellukse
 2. [Syötteiden tarkistukset](#syotteet)
 3. [Virheilmoitusten käsittely](#virheet)
 4. [Käyttäjien autentikointi ja autorisointi](#auth)
-5. [Sensitiivsen datan salaus](#hash)
+5. [Arkaluontoisen datan salaus](#hash)
 
 ### Pohjan käyttöönotto:
 
@@ -93,9 +93,11 @@ Tietoturvallisessa sovelluksessa täytyy erotella oikeat ja väärät käyttäj�
 
 Pohjassa autentikointi ja authorisointi tehdään kantaa vasten, mihin käyttäjätunnukset, salasanat hashattuna sekä käyttäjän rooli on tallennettu. Autentikointi tehdään ASP.NETin Forms-menetelmällä. Käyttäjien authorisointi sivuston eri toimintoihin tehdään roolien perusteella.
 <a name="hash">
-### Sensitiivisen datan salaus
+### Arkaluontoisen datan salaus
 </a>
-Mikäli tietokanta sisältää sensitiivistä dataa kuten salasanoja, ne tulee tallentaa hashattuna.
+
+Mikäli tietokanta sisältää arkaluontoista dataa kuten salasanoja, ne tulee tallentaa hashattuna.
+Jos arkaluontoinen data koskaan päätyy vääriin käsiin, on sen hyödyntäminen huomattavasti vaikeampaa, kun kyseinen data ei ole tallennettuna selkokielisenä. 
 
 ### Lähteet
 
