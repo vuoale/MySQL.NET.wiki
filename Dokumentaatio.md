@@ -220,6 +220,50 @@ Jos arkaluontoinen data koskaan päätyy vääriin käsiin, on sen hyödyntämin
 
 Pelkkä tiiviste ei takaa riittävää suojaa, sillä on olemassa valmiiksi laskettuja taulukoita (reverse lookup table, rainbow table) joista löytyy kaikkien yleisimpien salasanojen tiivisteet. Käyttämällä suolaa voidaan suojautua taulukoinnilta. Suola on satunnainen merkkijono, joka tekee taulukoinnista mahdottoman, koska jokainen lisäbitti tuplaa vaaditun hakutaulukon koon. Suolat korjaavat samalla toisen ongelman: sama salasana ei enää tuota samaa tiivistettä, joten pelkästään tietokantaa tarkastelemalla ei pysty sanomaan kenellä kahdella käyttäjällä on sama salasana.
 
+Pohjassa salasanojen hashaus ja suolaus tehdään rekisteröinnin yhteydessä metodissa _AddUserToDB_:
+```
+    // ** INSERT **
+    protected bool AddUserToDB(string username, string password)
+    {
+        // Hash password and salt it
+        string salt = pwMixer.CreateSalt();
+        string pw = username + salt + password;
+        byte[] pw_bytes = ASCIIEncoding.ASCII.GetBytes(pw);
+        SHA512Managed sha512 = new SHA512Managed();
+        var hashed_byte_array = sha512.ComputeHash(pw_bytes);
+        string hashedPassword = Convert.ToBase64String(hashed_byte_array);
+
+        try
+        {
+            // Add new user to DB
+            int rows = db.nQuery("INSERT INTO henkilot(tunnus, password, salt) values(@username,@hashedPassword,@salt)", 
+                                new string[] { "@username", username, "@hashedPassword", hashedPassword, "@salt", salt});
+            if (rows > 0)
+                return true; // Added successfully
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+        return false;
+    }
+```
+
+Suolan luonti:
+
+```
+    public static string CreateSalt()
+    {
+        Random rand = new Random();
+        int random_number = rand.Next(0, 100);
+        var rng = new System.Security.Cryptography.RNGCryptoServiceProvider();
+        var buff = new byte[random_number];
+        rng.GetBytes(buff);
+        return Convert.ToBase64String(buff);
+    }
+
+```
+
 ### Lähteet
 
 * [How To: Protect From SQL Injection in ASP.NET](https://msdn.microsoft.com/en-us/library/ff648339.aspx)
