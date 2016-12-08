@@ -3,7 +3,13 @@
 ### Johdanto
 Tarkoituksena oli tehdä pohja MySQL-tietokannan käsittelylle, jossa tietoturvallisuudesta on huolehdittu. Pohja on tietokannan rakenteesta riippumaton ja sitä voidaan hyödyntää kaikissa .NET-ympäristöissä (ASP, WPF jne), joissa voidaan käyttää CSharppia.
 
-Pohjan käyttö mahdollistaa sen, että voidaan alkaa heti tekemään sovelluksen toiminnallisuutta eli kyseiselle sovellukselle ominaisia kyselyjä kantaan. Esimerkiksi ei tarvitse alkaa joka kerta miettimään alusta, kuinka SqlCommandilla muodostetaan kysely ja liitetään siihen parametrit SQL-injektion estämiseksi, vaan tämä hoituu yhdellä metodi kutsulla.
+Pohjan käyttö mahdollistaa sen, että voidaan alkaa heti tekemään sovelluksen toiminnallisuutta eli kyseiselle sovellukselle ominaisia kyselyjä kantaan. Esimerkiksi ei tarvitse alkaa joka kerta miettimään alusta, kuinka SqlCommandilla muodostetaan kysely ja liitetään siihen parametrit SQL-injektion estämiseksi, vaan tämä hoituu yhdellä metodi kutsulla. Pohjaan on toteutettu seuraavat kooditason tietoturva ratkaisut:
+
+1. Kyselyjen parametrisointi
+2. Syötteiden tarkistukset
+3. Virheilmoitusten käsittely
+4. (Käyttäjien autentikointi ja authorisointi)
+5. (Sensitiivsen datan salaus)
 
 ### Pohjan käyttöönotto:
 
@@ -80,4 +86,11 @@ Syötteitä validoidessa on muistettava se tärkeä seikka, ettei selainpuolella
 Kun ohjelma näyttää virheilmoituksen, se ei saa kertoa sellaista tietoa, mitä hyökkääjä voi käyttää hyväkseen. Esimerkiksi jos ohjelmassa tietokantaan kirjautuminen epäonnistuu, ei näytetä virheilmoitusta, jossa näytetään käyttäjätunnus jolla kantaan yritetään kirjautua.
 
 Pohjassa on otettu ohjelman virheilmoitukset pois päältä, ja virheen tapahtuessa käyttäjä ohjataan jollekkin sivulle, jossa näytetään käyttäjälle asianmukainen ilmoitus.
+
+###
+
+### Lähteet
+
+* [Implementing Application Security](https://www.k-state.edu/its/security/training/mstraining/application.security.pdf)
+* [Display Safe Error Messages](https://msdn.microsoft.com/en-us/library/994a1482.aspx)
 
