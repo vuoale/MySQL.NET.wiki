@@ -268,7 +268,7 @@ Suolan luonti:
 * [Database.cs](https://github.com/vuoale/MySQL.NET/blob/master/MySQL.NET/App_Code/Database.cs)
   * Tietokannan käsittely tietoturvallisesti, nopeasti ja kannan rakenteesta riippumatta
 * [Index.aspx.cs](https://github.com/vuoale/MySQL.NET/blob/master/MySQL.NET/Index.aspx.cs)
-  * Esimerkit syötteiden tarkistuksesta regexillä, READ/UPDATE/DELETE esimerkit
+  * Esimerkit syötteiden tarkistuksesta regexillä, READ / UPDATE / DELETE esimerkit
 * [Login.aspx.cs](https://github.com/vuoale/MySQL.NET/blob/master/MySQL.NET/Login.aspx.cs)
   * Käyttäjän validointi kantaa vasten
 * [Register.aspx.cs](https://github.com/vuoale/MySQL.NET/blob/master/MySQL.NET/Register.aspx.cs)
@@ -276,7 +276,7 @@ Suolan luonti:
 * [pwMixer.cs](https://github.com/vuoale/MySQL.NET/blob/master/MySQL.NET/App_Code/pwMixer.cs)
   * Suolan luonti
 * [Web.config](https://github.com/vuoale/MySQL.NET/blob/master/MySQL.NET/Web.config)
-  * Error sivut, autentikointi, autorisointi
+  * Virheilmoitukset, autentikointi, autorisointi
 
 ### Lähteet
 
