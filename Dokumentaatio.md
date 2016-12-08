@@ -6,10 +6,10 @@ Tarkoituksena oli tehdä pohja MySQL-tietokannan käsittelylle, jossa tietoturva
 Pohjan käyttö mahdollistaa sen, että voidaan alkaa heti tekemään sovelluksen toiminnallisuutta eli kyseiselle sovellukselle ominaisia kyselyjä kantaan. Esimerkiksi ei tarvitse alkaa joka kerta miettimään alusta, kuinka SqlCommandilla muodostetaan kysely ja liitetään siihen parametrit SQL-injektion estämiseksi, vaan tämä hoituu yhdellä metodi kutsulla. Pohjaan on toteutettu seuraavat kooditason tietoturva ratkaisut:
 
 1. [Kyselyjen parametrisointi](#parametrit)
-2. Syötteiden tarkistukset
-3. Virheilmoitusten käsittely
-4. Käyttäjien autentikointi ja authorisointi
-5. Sensitiivsen datan salaus
+2. [Syötteiden tarkistukset](#syotteet)
+3. [Virheilmoitusten käsittely](#virheet)
+4. [Käyttäjien autentikointi ja authorisointi](#auth)
+5. [Sensitiivsen datan salaus](#hash)
 
 ### Pohjan käyttöönotto:
 
@@ -68,9 +68,9 @@ Mikä hyöty kyselyjen parametrisoinnista ja näiden bindaus metodien käytöst�
 Parametrisoitujen kyselyjen käyttäminen on paras tapa estää SQL-injektio. Kyselyn turvallisuus perustuu siihen, ettei käyttäjän syötettä käytetä kyselyä valmistellessa. Käyttäjän syöte lisätään kyselyyn vasta siinä vaiheessa, kun tietokantasovellus tietää miltä kysely tulee näyttämään.
 
 Vaikka SQL-injektion estäminen on varsin yksinkertainen toimenpide, se jää silti usein tekemättä. Syynä voi olla ohjelmoijan laiskuus tai asian unohtaminen. Näitä seikkoja varten toteutimme bindaus metodit. Niillä pyritään saamaan kyselyjen parametrisointi mahdollisimman helpoksi ja nopeaksi toimenpiteeksi. Tavallisesti jokaisen parametrin kiinnittäminen komentoon pitäisi tehdä yksitellen (`cmd.Parameters.AddWithValue(parametri, arvo)` ...), mutta bindaus metodit mahdollistavat useiden parametrien kiinnittämisen kerralla suoraan kyselyn yhteydessä. Bindaus voidaan tehdä kolmella eri tavalla, jotka esiteltiin aiemmin.
-
+<a name="syotteet>
 ### Käyttäjän syötteiden validointi
-
+</a>
 Kaikkiin käyttäjän antamiin syötteisiin tulee suhtautua sillä varauksella, että se voi sisältää haitallista materiaalia. Käyttäjän syötteiden validoinnin ideana on tarkistaa, että käyttäjän antama syöte vastaa sovelluksen odottamaa syötettä.
 
 Syötteiden oikeellisuutta tutkiessa kannattaa hyödyntää ns. whitelist-menetelmää. Tämän menetelmän perusajatuksena on se, että kaikki syötteessä olevat merkit ovat kiellettyjä, poislukien erikseen sallitut merkit. Syötteen rajaus riippuu täysin kontekstista, mutta rajaus on syytä tehdä aina niin tarkasti kuin mahdollista. Pohjaan on tehty esimerkkinä yleisiä syötteiden rajauksia käyttäen säännöllisiä lausekkeita (regex):
@@ -80,19 +80,19 @@ Syötteiden oikeellisuutta tutkiessa kannattaa hyödyntää ns. whitelist-menete
 Esim. UI-kerroksesta kutsutaan BL-kerroksen metodia _AddPerson_, jolle annetaan parametreinä käyttäjän syöttämät tiedot. Ennen kuin BL-kerros kutsuu DB-kerrosta kyselyn tekemiseen, tarkistetaan jokainen annettu syöte _Regex.IsMatch_ metodilla. Se vertaa annettuja syötteitä ohjelmoijan määrittelemiin säännöllisiin lausekkeisiin, ja lopettaa suorittamisen heti, jos syöte ei vastaa sitä mitä odotetaan.
 
 Syötteitä validoidessa on muistettava se tärkeä seikka, ettei selainpuolella tehty validointi ole koskaan riittävä tietoturvan kannalta. Selainpuolen validoinnin saa helposti pois päältä, ja jos palvelinpuolen validointi on heikko tai puuttuu, on sovellus täysin avoin hyökkäyksille.
-
+<a name="virheet">
 ### Ohjelman virheilmoitukset
-
+</a>
 Kun ohjelma näyttää virheilmoituksen, se ei saa kertoa sellaista tietoa, mitä hyökkääjä voi käyttää hyväkseen. Esimerkiksi jos ohjelmassa tietokantaan kirjautuminen epäonnistuu, ei näytetä virheilmoitusta, jossa näytetään käyttäjätunnus jolla kantaan yritetään kirjautua.
 
 Pohjassa on otettu ohjelman virheilmoitukset pois päältä, ja virheen tapahtuessa käyttäjä ohjataan jollekkin sivulle, jossa näytetään käyttäjälle asianmukainen ilmoitus.
-
+<a name="auth">
 ### Autentikointi ja authorisointi
-
+</a>
 Pohjassa autentikointi ja authorisointi tehdään kantaa vasten, mihin käyttäjätunnukset, salasanat hashattuna sekä käyttäjän rooli on tallennettu. Autentikointi tehdään ASP.NETin Forms-menetelmällä. Käyttäjien authorisointi sivuston eri toimintoihin tehdään roolien perusteella.
-
+<a name="hash">
 ### Sensitiivisen datan salaus
-
+</a>
 Mikäli tietokanta sisältää sensitiivistä dataa kuten salasanoja, ne tulee tallentaa hashattuna.
 
 ### Lähteet
