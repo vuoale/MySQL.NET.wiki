@@ -220,9 +220,8 @@ Jos arkaluontoinen data koskaan päätyy vääriin käsiin, on sen hyödyntämin
 
 Pelkkä tiiviste ei takaa riittävää suojaa, sillä on olemassa valmiiksi laskettuja taulukoita (reverse lookup table, rainbow table) joista löytyy kaikkien yleisimpien salasanojen tiivisteet. Käyttämällä suolaa voidaan suojautua taulukoinnilta. Suola on satunnainen merkkijono, joka tekee taulukoinnista mahdottoman, koska jokainen lisäbitti tuplaa vaaditun hakutaulukon koon. Suolat korjaavat samalla toisen ongelman: sama salasana ei enää tuota samaa tiivistettä, joten pelkästään tietokantaa tarkastelemalla ei pysty sanomaan kenellä kahdella käyttäjällä on sama salasana.
 
-Pohjassa salasanojen hashaus ja suolaus tehdään rekisteröinnin yhteydessä metodissa _AddUserToDB_:
+Pohjassa salasanojen hashaus (SHA512) ja suolaus tehdään rekisteröinnin yhteydessä metodissa _AddUserToDB_:
 ```
-    // ** INSERT **
     protected bool AddUserToDB(string username, string password)
     {
         // Hash password and salt it
@@ -264,8 +263,19 @@ Suolan luonti:
 
 ```
 
+### Keskeiset koodi tiedostot
+
+* [Database.cs](https://github.com/vuoale/MySQL.NET/blob/master/MySQL.NET/App_Code/Database.cs)
+  * Tietokannan käsittely tietoturvallisesti, nopeasti ja kannan rakenteesta riippumatta
+* [Index.aspx.cs](https://github.com/vuoale/MySQL.NET/blob/master/MySQL.NET/Index.aspx.cs)
+* [Login.aspx.cs](https://github.com/vuoale/MySQL.NET/blob/master/MySQL.NET/Login.aspx.cs)
+* [Register.aspx.cs](https://github.com/vuoale/MySQL.NET/blob/master/MySQL.NET/Register.aspx.cs)
+* [pwMixer.cs](https://github.com/vuoale/MySQL.NET/blob/master/MySQL.NET/App_Code/pwMixer.cs)
+* [Web.config](https://github.com/vuoale/MySQL.NET/blob/master/MySQL.NET/Web.config)
+
 ### Lähteet
 
+* Stackoverflow
 * [How To: Protect From SQL Injection in ASP.NET](https://msdn.microsoft.com/en-us/library/ff648339.aspx)
 * [How To: Use Regular Expressions to Constrain Input in ASP.NET](https://msdn.microsoft.com/en-us/library/ff650303.aspx)
 * [How To: Display Safe Error Messages](https://msdn.microsoft.com/en-us/library/994a1482.aspx)
