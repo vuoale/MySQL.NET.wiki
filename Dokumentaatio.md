@@ -112,7 +112,7 @@ Syötteiden oikeellisuutta tutkiessa kannattaa hyödyntää ns. whitelist-menete
     }
 ```
 
-Esim. UI-kerroksesta kutsutaan BL-kerroksen metodia _AddPerson_, jolle annetaan parametreinä käyttäjän syöttämät tiedot. Ennen kuin BL-kerros kutsuu DB-kerrosta kyselyn tekemiseen, tarkistetaan jokainen annettu syöte _Regex.IsMatch_ metodilla. Se vertaa annettuja syötteitä ohjelmoijan määrittelemiin säännöllisiin lausekkeisiin, ja lopettaa suorittamisen heti, jos syöte ei vastaa sitä mitä odotetaan.
+Esim. UI-kerroksesta kutsutaan BL-kerroksen metodia _UpdatePerson_, jolle annetaan parametreinä käyttäjän syöttämät tiedot. Ennen kuin BL-kerros kutsuu DB-kerrosta kyselyn tekemiseen, tarkistetaan jokainen annettu syöte _Regex.IsMatch_ metodilla. Se vertaa annettuja syötteitä ohjelmoijan määrittelemiin säännöllisiin lausekkeisiin, ja lopettaa suorittamisen heti, jos syöte ei vastaa sitä mitä odotetaan.
 
 Syötteitä validoidessa on muistettava se tärkeä seikka, ettei selainpuolella tehty validointi ole koskaan riittävä tietoturvan kannalta. Selainpuolen validoinnin saa helposti pois päältä, ja jos palvelinpuolen validointi on heikko, on sovellus täysin avoin hyökkäyksille.
 <a name="virheet">
@@ -132,9 +132,9 @@ Pohjassa on otettu ohjelman virheilmoitukset pois päältä, ja virheen tapahtue
 <a name="auth">
 ### Autentikointi ja autorisointi
 </a>
-Tietoturvallisessa sovelluksessa täytyy erotella oikeat ja väärät käyttäjät. Tätä kutsutaan autentikoinniksi ja sen tarkoitus on tunnistaa käyttäjä. Autentikointia seuraa yleensä autorisointi, joka tarkoittaa tunnistetun käyttäjän rajoittamista sovelluksessa.
+Tietoturvallisessa sovelluksessa täytyy erotella oikeat ja väärät käyttäjät. Tätä kutsutaan autentikoinniksi ja sen tarkoitus on tunnistaa käyttäjä. Autentikointia seuraa yleensä autorisointi, joka tarkoittaa käyttäjän rajoittamista sovelluksessa.
 
-Pohjassa autentikointi ja authorisointi tarkistetaan kantaa vasten, mihin käyttäjätunnukset, salasanat hashattuna ja suolat on tallennettu. Tämä tapahtuu metodissa ValidateUser:
+Pohjassa autentikointi ja authorisointi tarkistetaan kantaa vasten, mihin käyttäjätunnukset, salasanat hashattuna ja suolat on tallennettu. Tämä tapahtuu metodilla _ValidateUser_:
 
 ```
 protected bool ValidateUser(string username, string password)
@@ -215,8 +215,10 @@ Autentikointi tehdään ASP.NETin Forms-menetelmällä. Authorisointi tehdään 
 ### Arkaluontoisen datan salaus
 </a>
 
-Mikäli tietokanta sisältää arkaluontoista dataa kuten salasanoja, ne tulee tallentaa hashattuna.
+Mikäli tietokanta sisältää arkaluontoista dataa kuten salasanoja, ne tulee tallentaa hashattuna eli tiivisteinä.
 Jos arkaluontoinen data koskaan päätyy vääriin käsiin, on sen hyödyntäminen huomattavasti vaikeampaa, kun kyseinen data ei ole tallennettuna selkokielisenä. 
+
+Pelkkä tiiviste ei takaa riittävää suojaa, sillä on olemassa valmiiksi laskettuja taulukoita (reverse lookup table, rainbow table) joista löytyy kaikkien yleisimpien salasanojen tiivisteet. Käyttämällä suolaa voidaan suojautua taulukoinnilta. Suola on satunnainen merkkijono, joka tekee taulukoinnista mahdottoman, koska jokainen lisäbitti tuplaa vaaditun hakutaulukon koon. Suolat korjaavat samalla toisen ongelman: sama salasana ei enää tuota samaa tiivistettä, joten pelkästään tietokantaa tarkastelemalla ei pysty sanomaan kenellä kahdella käyttäjällä on sama salasana.
 
 ### Lähteet
 
@@ -226,4 +228,5 @@ Jos arkaluontoinen data koskaan päätyy vääriin käsiin, on sen hyödyntämin
 * [Display Safe Error Messages](https://msdn.microsoft.com/en-us/library/994a1482.aspx)
 * [How To Implement Forms-Based Authentication](https://support.microsoft.com/en-us/kb/308157)
 * [Authentication and Authorization](https://developer.apple.com/library/content/documentation/Security/Conceptual/Security_Overview/AuthenticationAndAuthorization/AuthenticationAndAuthorization.html)
+* [Salasanat talteen turvallisesti](https://www.sofokus.com/blogi/salasanat-talteen-turvallisesti/)
 
