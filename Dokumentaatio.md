@@ -85,7 +85,15 @@ Syötteitä validoidessa on muistettava se tärkeä seikka, ettei selainpuolella
 </a>
 Kun ohjelma näyttää virheilmoituksen, se ei saa kertoa sellaista tietoa, mitä hyökkääjä voi käyttää hyväkseen. Esimerkiksi jos ohjelmassa tietokantaan kirjautuminen epäonnistuu, ei näytetä virheilmoitusta, jossa näytetään käyttäjätunnus jolla kantaan yritetään kirjautua.
 
-Pohjassa on otettu ohjelman virheilmoitukset pois päältä, ja virheen tapahtuessa käyttäjä ohjataan jollekkin sivulle, jossa näytetään käyttäjälle asianmukainen ilmoitus.
+Pohjassa on otettu ohjelman virheilmoitukset pois päältä, ja virheen tapahtuessa käyttäjä ohjataan jollekkin sivulle, jossa näytetään käyttäjälle asianmukainen ilmoitus. ASP.NETissä tämä tehdään Web.config määrittelyllä:
+
+```
+    <customErrors mode="On" defaultRedirect="AppErrors.aspx">
+      <error statusCode="404" redirect="NoSuchPage.aspx"/>
+      <error statusCode="403" redirect="NoAccessAllowed.aspx"/>
+    </customErrors>
+```
+
 <a name="auth">
 ### Autentikointi ja autorisointi
 </a>
