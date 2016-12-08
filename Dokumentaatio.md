@@ -59,7 +59,7 @@ Jonka jälkeen voidaan tehdä kysely:
 
 ### Miksi parametrisoida kyselyt?
 
-Mikä hyöty kyselyjen parametrisoinnista ja näiden bindaus metodien käytöstä sitten on? OWASP:n mukaan SQL-injektio on kaikkein kriittisin riski web-sovellukselle. Hyökkäyksen tarkoituksena on syöttää web-sovelluksen käyttämälle tietokantasovellukselle haitallista koodia. Haitallisen koodin tarkoitus on muokata ohjelmoijan tekemää tietokantakyselyä halutulla tavalla. Tämä sarjakuva kertoo hyvin SQL-injektion idean:
+Mikä hyöty kyselyjen parametrisoinnista ja näiden bindaus metodien käytöstä sitten on? OWASP:n mukaan SQL-injektio on kaikkein kriittisin riski web-sovellukselle. SQL-injektion tarkoituksena on syöttää web-sovelluksen käyttämälle tietokantasovellukselle haitallista koodia. Haitallisen koodin tarkoitus on muokata ohjelmoijan tekemää tietokantakyselyä halutulla tavalla. Tämä sarjakuva kertoo hyvin SQL-injektion idean:
 
 ![sql-injektio](http://images-cdn.9gag.com/photo/a2mO5dd_700b.jpg)
 
