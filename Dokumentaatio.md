@@ -99,4 +99,5 @@ Mikäli tietokanta sisältää sensitiivistä dataa kuten salasanoja, ne tulee t
 
 * [Implementing Application Security](https://www.k-state.edu/its/security/training/mstraining/application.security.pdf)
 * [Display Safe Error Messages](https://msdn.microsoft.com/en-us/library/994a1482.aspx)
+* [How To Implement Forms-Based Authentication](https://support.microsoft.com/en-us/kb/308157)
 
