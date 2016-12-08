@@ -68,7 +68,7 @@ Mikä hyöty kyselyjen parametrisoinnista ja näiden bindaus metodien käytöst�
 Parametrisoitujen kyselyjen käyttäminen on paras tapa estää SQL-injektio. Kyselyn turvallisuus perustuu siihen, ettei käyttäjän syötettä käytetä kyselyä valmistellessa. Käyttäjän syöte lisätään kyselyyn vasta siinä vaiheessa, kun tietokantasovellus tietää miltä kysely tulee näyttämään.
 
 Vaikka SQL-injektion estäminen on varsin yksinkertainen toimenpide, se jää silti usein tekemättä. Syynä voi olla ohjelmoijan laiskuus tai asian unohtaminen. Näitä seikkoja varten toteutimme bindaus metodit. Niillä pyritään saamaan kyselyjen parametrisointi mahdollisimman helpoksi ja nopeaksi toimenpiteeksi. Tavallisesti jokaisen parametrin kiinnittäminen komentoon pitäisi tehdä yksitellen (`cmd.Parameters.AddWithValue(parametri, arvo)` ...), mutta bindaus metodit mahdollistavat useiden parametrien kiinnittämisen kerralla suoraan kyselyn yhteydessä. Bindaus voidaan tehdä kolmella eri tavalla, jotka esiteltiin aiemmin.
-<a name="syotteet>
+<a name="syotteet">
 ### Käyttäjän syötteiden validointi
 </a>
 Kaikkiin käyttäjän antamiin syötteisiin tulee suhtautua sillä varauksella, että se voi sisältää haitallista materiaalia. Käyttäjän syötteiden validoinnin ideana on tarkistaa, että käyttäjän antama syöte vastaa sovelluksen odottamaa syötettä.
