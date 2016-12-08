@@ -74,3 +74,10 @@ Syötteiden oikeellisuutta tutkiessa kannattaa hyödyntää ns. whitelist-menete
 Esim. UI-kerroksesta kutsutaan BL-kerroksen metodia _AddPerson_, jolle annetaan parametreinä käyttäjän syöttämät tiedot. Ennen kuin BL-kerros kutsuu DB-kerrosta kyselyn tekemiseen, tarkistetaan jokainen annettu syöte _Regex.IsMatch_ metodilla. Se vertaa annettuja syötteitä ohjelmoijan määrittelemiin säännöllisiin lausekkeisiin, ja lopettaa suorittamisen heti, jos syöte ei vastaa sitä mitä odotetaan.
 
 Syötteitä validoidessa on muistettava se tärkeä seikka, ettei selainpuolella tehty validointi ole koskaan riittävä tietoturvan kannalta. Selainpuolen validoinnin saa helposti pois päältä, ja jos palvelinpuolen validointi on heikko tai puuttuu, on sovellus täysin avoin hyökkäyksille.
+
+### Ohjelman virheilmoitukset
+
+Kun ohjelma näyttää virheilmoituksen, se ei saa kertoa sellaista tietoa, mitä hyökkääjä voi käyttää hyväkseen. Esimerkiksi jos ohjelmassa tietokantaan kirjautuminen epäonnistuu, ei näytetä virheilmoitusta, jossa näytetään käyttäjätunnus jolla kantaan yritetään kirjautua.
+
+Pohjassa on otettu ohjelman virheilmoitukset pois päältä, ja virheen tapahtuessa käyttäjä ohjataan jollekkin sivulle, jossa näytetään käyttäjälle asianmukainen ilmoitus.
+
