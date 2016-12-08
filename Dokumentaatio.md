@@ -102,6 +102,7 @@ Jos arkaluontoinen data koskaan päätyy vääriin käsiin, on sen hyödyntämin
 ### Lähteet
 
 * [Web-kehitys ja tietoturva](http://www.theseus.fi/bitstream/handle/10024/67159/Nykanen_Risto.pdf?sequence=2)
+* [Protect From SQL Injection in ASP.NET](https://msdn.microsoft.com/en-us/library/ff648339.aspx)
 * [Implementing Application Security](https://www.k-state.edu/its/security/training/mstraining/application.security.pdf)
 * [Display Safe Error Messages](https://msdn.microsoft.com/en-us/library/994a1482.aspx)
 * [How To Implement Forms-Based Authentication](https://support.microsoft.com/en-us/kb/308157)
