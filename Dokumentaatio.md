@@ -222,12 +222,12 @@ Pelkkä tiiviste ei takaa riittävää suojaa, sillä on olemassa valmiiksi lask
 
 ### Lähteet
 
+* [How To: Protect From SQL Injection in ASP.NET](https://msdn.microsoft.com/en-us/library/ff648339.aspx)
+* [How To: Use Regular Expressions to Constrain Input in ASP.NET](https://msdn.microsoft.com/en-us/library/ff650303.aspx)
+* [How To: Display Safe Error Messages](https://msdn.microsoft.com/en-us/library/994a1482.aspx)
+* [How To: Implement Forms-Based Authentication](https://support.microsoft.com/en-us/kb/308157)
 * [Web-kehitys ja tietoturva](http://www.theseus.fi/bitstream/handle/10024/67159/Nykanen_Risto.pdf?sequence=2)
 * [Implementing Application Security](https://www.k-state.edu/its/security/training/mstraining/application.security.pdf)
-* [Protect From SQL Injection in ASP.NET](https://msdn.microsoft.com/en-us/library/ff648339.aspx)
-* [Use Regular Expressions to Constrain Input in ASP.NET](https://msdn.microsoft.com/en-us/library/ff650303.aspx)
-* [Display Safe Error Messages](https://msdn.microsoft.com/en-us/library/994a1482.aspx)
-* [How To Implement Forms-Based Authentication](https://support.microsoft.com/en-us/kb/308157)
 * [Authentication and Authorization](https://developer.apple.com/library/content/documentation/Security/Conceptual/Security_Overview/AuthenticationAndAuthorization/AuthenticationAndAuthorization.html)
 * [Salasanat talteen turvallisesti](https://www.sofokus.com/blogi/salasanat-talteen-turvallisesti/)
 
