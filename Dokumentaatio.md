@@ -5,7 +5,7 @@ Tarkoituksena oli tehdä pohja MySQL-tietokannan käsittelylle, jossa tietoturva
 
 Pohjan käyttö mahdollistaa sen, että voidaan alkaa heti tekemään sovelluksen toiminnallisuutta eli kyseiselle sovellukselle ominaisia kyselyjä kantaan. Esimerkiksi ei tarvitse alkaa joka kerta miettimään alusta, kuinka SqlCommandilla muodostetaan kysely ja liitetään siihen parametrit SQL-injektion estämiseksi, vaan tämä hoituu yhdellä metodi kutsulla. Pohjaan on toteutettu seuraavat kooditason tietoturva ratkaisut:
 
-1. [Kyselyjen parametrisointi](parametrit)
+1. [Kyselyjen parametrisointi](#parametrit)
 2. Syötteiden tarkistukset
 3. Virheilmoitusten käsittely
 4. Käyttäjien autentikointi ja authorisointi
