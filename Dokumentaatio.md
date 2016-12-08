@@ -8,7 +8,7 @@ Pohjan käyttö mahdollistaa sen, että voidaan alkaa heti tekemään sovellukse
 1. [Kyselyjen parametrisointi](#parametrit)
 2. [Syötteiden tarkistukset](#syotteet)
 3. [Virheilmoitusten käsittely](#virheet)
-4. [Käyttäjien autentikointi ja authorisointi](#auth)
+4. [Käyttäjien autentikointi ja autorisointi](#auth)
 5. [Sensitiivsen datan salaus](#hash)
 
 ### Pohjan käyttöönotto:
@@ -87,8 +87,10 @@ Kun ohjelma näyttää virheilmoituksen, se ei saa kertoa sellaista tietoa, mit�
 
 Pohjassa on otettu ohjelman virheilmoitukset pois päältä, ja virheen tapahtuessa käyttäjä ohjataan jollekkin sivulle, jossa näytetään käyttäjälle asianmukainen ilmoitus.
 <a name="auth">
-### Autentikointi ja authorisointi
+### Autentikointi ja autorisointi
 </a>
+Tietoturvallisessa sovelluksessa täytyy erotella oikeat ja väärät käyttäjät. Tätä kutsutaan autentikoinniksi ja sen tarkoitus on tunnistaa käyttäjä. Autentikointia seuraa yleensä autorisointi, joka tarkoittaa tunnistetun käyttäjän rajoittamista sovelluksessa.
+
 Pohjassa autentikointi ja authorisointi tehdään kantaa vasten, mihin käyttäjätunnukset, salasanat hashattuna sekä käyttäjän rooli on tallennettu. Autentikointi tehdään ASP.NETin Forms-menetelmällä. Käyttäjien authorisointi sivuston eri toimintoihin tehdään roolien perusteella.
 <a name="hash">
 ### Sensitiivisen datan salaus
@@ -100,4 +102,5 @@ Mikäli tietokanta sisältää sensitiivistä dataa kuten salasanoja, ne tulee t
 * [Implementing Application Security](https://www.k-state.edu/its/security/training/mstraining/application.security.pdf)
 * [Display Safe Error Messages](https://msdn.microsoft.com/en-us/library/994a1482.aspx)
 * [How To Implement Forms-Based Authentication](https://support.microsoft.com/en-us/kb/308157)
+* [Authentication and Authorization](https://developer.apple.com/library/content/documentation/Security/Conceptual/Security_Overview/AuthenticationAndAuthorization/AuthenticationAndAuthorization.html)
 
